@@ -11,7 +11,7 @@ import Reports from './pages/Reports';
 function App() {
   return (
     <BrowserRouter>
-      <div className="min-h-screen flex flex-col">
+      <div className="min-h-screen flex flex-col bg-black">
         <Navbar />
         <main className="flex-1">
           <Routes>
@@ -30,4 +30,5 @@ function App() {
 }
 
 export default App;
+
 

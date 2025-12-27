@@ -27,36 +27,39 @@ export default function Dashboard() {
       icon: TrendingUp,
       title: 'Market Analysis',
       description: 'Get comprehensive market insights for your products',
+      color: 'cyan',
     },
     {
       icon: BarChart3,
       title: 'Profit Optimization',
       description: 'Find the best wholesale deals and retail opportunities',
+      color: 'indigo',
     },
     {
       icon: Target,
       title: 'Strategic Recommendations',
       description: 'AI-powered suggestions to maximize your profits',
+      color: 'purple',
     },
   ];
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-purple-50 via-blue-50 to-indigo-50 dark:from-gray-900 dark:via-gray-800 dark:to-gray-900">
+    <div className="min-h-screen bg-black">
       <div className="container mx-auto px-4 py-16">
         {/* Hero Section */}
         <div className="text-center mb-16">
           <div className="flex justify-center mb-6">
-            <div className="p-4 bg-primary/10 rounded-full">
-              <Sparkles className="h-12 w-12 text-primary" />
+            <div className="p-4 bg-white/10 border border-white/20 backdrop-blur-md rounded-full">
+              <Sparkles className="h-12 w-12 text-cyan-400" />
             </div>
           </div>
-          <h1 className="text-5xl md:text-6xl font-bold mb-4 bg-gradient-to-r from-purple-600 to-blue-600 bg-clip-text text-transparent">
+          <h1 className="text-6xl md:text-8xl font-bold mb-6 bg-gradient-to-b from-white to-white/50 bg-clip-text text-transparent tracking-tighter">
             StrategAI
           </h1>
-          <p className="text-xl text-muted-foreground mb-8 max-w-2xl mx-auto">
+          <p className="text-xl text-gray-400 mb-8 max-w-2xl mx-auto">
             AI-powered E-commerce Profit Optimization Tool
           </p>
-          <p className="text-lg text-muted-foreground mb-12 max-w-3xl mx-auto">
+          <p className="text-lg text-gray-400 mb-12 max-w-3xl mx-auto">
             Discover the best wholesale deals, analyze retail markets, and optimize your profit margins
             with intelligent data-driven insights.
           </p>
@@ -74,16 +77,21 @@ export default function Dashboard() {
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mt-20">
           {features.map((feature, index) => {
             const Icon = feature.icon;
+            const colorClasses = {
+              cyan: 'bg-cyan-500/20 border-cyan-500/30 text-cyan-400',
+              indigo: 'bg-indigo-500/20 border-indigo-500/30 text-indigo-400',
+              purple: 'bg-purple-500/20 border-purple-500/30 text-purple-400',
+            };
             return (
               <div
                 key={index}
-                className="p-6 bg-background rounded-lg border shadow-sm hover:shadow-md transition-shadow"
+                className="p-6 bg-white/5 border border-white/10 backdrop-blur-md rounded-lg hover:bg-white/10 transition-all duration-300"
               >
-                <div className="p-3 bg-primary/10 rounded-lg w-fit mb-4">
-                  <Icon className="h-6 w-6 text-primary" />
+                <div className={`p-3 ${colorClasses[feature.color as keyof typeof colorClasses]} rounded-lg w-fit mb-4 border backdrop-blur-sm`}>
+                  <Icon className="h-6 w-6" />
                 </div>
-                <h3 className="text-xl font-semibold mb-2">{feature.title}</h3>
-                <p className="text-muted-foreground">{feature.description}</p>
+                <h3 className="text-xl font-semibold mb-2 text-white">{feature.title}</h3>
+                <p className="text-gray-400">{feature.description}</p>
               </div>
             );
           })}
@@ -91,7 +99,7 @@ export default function Dashboard() {
 
         {/* How it works */}
         <div className="mt-20 text-center">
-          <h2 className="text-3xl font-bold mb-8">How It Works</h2>
+          <h2 className="text-4xl md:text-5xl font-bold mb-12 text-white">How It Works</h2>
           <div className="grid grid-cols-1 md:grid-cols-4 gap-6 max-w-4xl mx-auto">
             {[
               { step: '1', title: 'Enter Product', desc: 'Search for your product' },
@@ -100,11 +108,11 @@ export default function Dashboard() {
               { step: '4', title: 'Optimize', desc: 'Make data-driven decisions' },
             ].map((item) => (
               <div key={item.step} className="text-center">
-                <div className="w-12 h-12 rounded-full bg-primary text-primary-foreground flex items-center justify-center font-bold text-lg mx-auto mb-3">
+                <div className="w-12 h-12 rounded-full bg-white/10 border border-white/20 backdrop-blur-sm text-white flex items-center justify-center font-bold text-lg mx-auto mb-3">
                   {item.step}
                 </div>
-                <h4 className="font-semibold mb-1">{item.title}</h4>
-                <p className="text-sm text-muted-foreground">{item.desc}</p>
+                <h4 className="font-semibold mb-1 text-white">{item.title}</h4>
+                <p className="text-sm text-gray-400">{item.desc}</p>
               </div>
             ))}
           </div>
@@ -113,4 +121,5 @@ export default function Dashboard() {
     </div>
   );
 }
+
 

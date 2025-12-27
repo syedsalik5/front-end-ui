@@ -22,7 +22,7 @@ export default function SearchBar({ onSearch, isLoading = false }: SearchBarProp
     <form onSubmit={handleSubmit} className="w-full max-w-2xl mx-auto">
       <div className="flex gap-2">
         <div className="flex-1 relative">
-          <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 h-5 w-5 text-muted-foreground" />
+          <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 h-5 w-5 text-gray-500" />
           <Input
             type="text"
             placeholder="Enter product name (e.g., HyperX Cloud III)"
@@ -54,4 +54,5 @@ export default function SearchBar({ onSearch, isLoading = false }: SearchBarProp
     </form>
   );
 }
+
 

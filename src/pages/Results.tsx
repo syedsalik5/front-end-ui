@@ -33,7 +33,7 @@ export default function Results() {
 
   if (loading) {
     return (
-      <div className="container mx-auto px-4 py-8">
+      <div className="container mx-auto px-4 py-8 bg-black min-h-screen">
         <LoaderSkeleton />
       </div>
     );
@@ -41,7 +41,7 @@ export default function Results() {
 
   if (error || !data) {
     return (
-      <div className="container mx-auto px-4 py-8">
+      <div className="container mx-auto px-4 py-8 bg-black min-h-screen">
         <ErrorAlert message={error || 'No data available'} />
         <Button onClick={() => navigate('/')} className="mt-4">
           <ArrowLeft className="mr-2 h-4 w-4" />
@@ -60,11 +60,11 @@ export default function Results() {
   const retailItems = data.retail || [];
 
   return (
-    <div className="container mx-auto px-4 py-8 space-y-8">
+    <div className="container mx-auto px-4 py-8 space-y-8 bg-black min-h-screen">
       <div className="flex items-center justify-between mb-6">
         <div>
-          <h1 className="text-3xl font-bold mb-2">Product Analysis Results</h1>
-          <p className="text-muted-foreground">{data.product_name}</p>
+          <h1 className="text-3xl font-bold mb-2 text-white">Product Analysis Results</h1>
+          <p className="text-gray-400">{data.product_name}</p>
         </div>
         <Button variant="outline" onClick={() => navigate('/')}>
           <ArrowLeft className="mr-2 h-4 w-4" />
@@ -81,9 +81,9 @@ export default function Results() {
       {wholesaleItems.length > 0 && (
         <section>
           <div className="flex items-center gap-2 mb-6">
-            <Package className="h-6 w-6 text-primary" />
-            <h2 className="text-2xl font-semibold">Wholesale Suppliers</h2>
-            <span className="text-sm text-muted-foreground">({wholesaleItems.length} found)</span>
+            <Package className="h-6 w-6 text-cyan-400" />
+            <h2 className="text-2xl font-semibold text-white">Wholesale Suppliers</h2>
+            <span className="text-sm text-gray-400">({wholesaleItems.length} found)</span>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {wholesaleItems.map((item, index) => (
@@ -101,9 +101,9 @@ export default function Results() {
       {retailItems.length > 0 && (
         <section>
           <div className="flex items-center gap-2 mb-6">
-            <ShoppingBag className="h-6 w-6 text-primary" />
-            <h2 className="text-2xl font-semibold">Retail Market</h2>
-            <span className="text-sm text-muted-foreground">({retailItems.length} found)</span>
+            <ShoppingBag className="h-6 w-6 text-indigo-400" />
+            <h2 className="text-2xl font-semibold text-white">Retail Market</h2>
+            <span className="text-sm text-gray-400">({retailItems.length} found)</span>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {retailItems.map((item, index) => (
@@ -115,10 +115,11 @@ export default function Results() {
 
       {wholesaleItems.length === 0 && retailItems.length === 0 && (
         <div className="text-center py-12">
-          <p className="text-muted-foreground">No data found for this product.</p>
+          <p className="text-gray-400">No data found for this product.</p>
         </div>
       )}
     </div>
   );
 }
+
 
